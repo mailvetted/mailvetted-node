@@ -1,0 +1,23 @@
+{
+  "name": "mailvetted",
+  "version": "0.1.0",
+  "description": "Official Node.js client for the Mailvetted email verification API: verify addresses, bulk lists, find emails.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["email verification", "email validation", "email verifier", "bounce", "catch-all", "disposable email", "email finder", "mailvetted"],
+  "homepage": "https://mailvetted.com/api",
+  "repository": { "type": "git", "url": "git+https://github.com/mailvetted/mailvetted-node.git" },
+  "bugs": { "url": "https://github.com/mailvetted/mailvetted-node/issues" },
+  "author": "Mailvetted <support@mailvetted.com>",
+  "license": "MIT"
+}

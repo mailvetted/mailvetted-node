@@ -1,0 +1,22 @@
+# Publishes to npm with provenance when a GitHub release (e.g. "v0.1.0") is published.
+# Uses npm Trusted Publishing: no token is stored in this repository.
+name: Publish to npm
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # Trusted Publishing needs npm 11.5.1+.
+      - run: npm install -g npm@latest
+      - run: npm test
+      - run: npm publish --provenance --access public
